@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class DatabaseSeeder extends Seeder
 {
@@ -12,11 +13,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        // Akun Admin
+        User::create([
+            'name' => 'Admin Stockify',
+            'email' => 'admin@stockify.com',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // Akun Manager Gudang
+        User::create([
+            'name' => 'Manager Gudang',
+            'email' => 'manager@stockify.com',
+            'password' => Hash::make('password'),
+            'role' => 'manager',
+        ]);
+
+        // Akun Staff Gudang
+        User::create([
+            'name' => 'Staff Gudang',
+            'email' => 'staff@stockify.com',
+            'password' => Hash::make('password'),
+            'role' => 'staff',
+        ]);
     }
 }
