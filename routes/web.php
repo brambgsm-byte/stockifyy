@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,51 +11,98 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you can register web routes for your application.
-| These routes are loaded by the RouteServiceProvider and assigned
-| to the "web" middleware group.
+| Semua route untuk aplikasi Stockify.
 |
 */
 
-// ==========================================================================
-// HALAMAN UTAMA
-// ==========================================================================
+/*
+|--------------------------------------------------------------------------
+| Halaman Utama
+|--------------------------------------------------------------------------
+*/
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 
-// ==========================================================================
-// DASHBOARD UTAMA
-// ==========================================================================
-// Route ini digunakan oleh Laravel Breeze setelah user berhasil login.
-// User akan diarahkan ke dashboard sesuai dengan role-nya.
+/*
+|--------------------------------------------------------------------------
+| Dashboard
+|--------------------------------------------------------------------------
+|
+| User akan diarahkan ke dashboard sesuai dengan role masing-masing.
+|
+*/
 
 Route::get('/dashboard', function () {
 
-    $role = auth()->user()->role;
+    $user = auth()->user();
 
-    if ($role === 'admin') {
+    if ($user->role === 'admin') {
         return redirect()->route('admin.dashboard');
     }
 
-    if ($role === 'manager') {
+    if ($user->role === 'manager') {
         return redirect()->route('manager.dashboard');
     }
 
-    if ($role === 'staff') {
+    if ($user->role === 'staff') {
         return redirect()->route('staff.dashboard');
     }
 
-    abort(403, 'Role user tidak dikenali.');
+    abort(403, 'Role pengguna tidak valid.');
 
-})->middleware('auth')->name('dashboard');
+})->middleware(['auth'])->name('dashboard');
 
-// ==========================================================================
-// KATEGORI
-// ==========================================================================
-// Hanya Admin yang dapat mengelola kategori.
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Admin
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/admin/dashboard', function () {
+    return view('dashboard');
+})
+    ->middleware(['auth', 'role:admin'])
+    ->name('admin.dashboard');
+
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Manager
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/manager/dashboard', function () {
+    return view('dashboard');
+})
+    ->middleware(['auth', 'role:manager'])
+    ->name('manager.dashboard');
+
+
+/*
+|--------------------------------------------------------------------------
+| Dashboard Staff
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/staff/dashboard', function () {
+    return view('dashboard');
+})
+    ->middleware(['auth', 'role:staff'])
+    ->name('staff.dashboard');
+
+
+/*
+|--------------------------------------------------------------------------
+| Category Management
+|--------------------------------------------------------------------------
+|
+| Hanya Admin yang dapat melakukan CRUD kategori.
+|
+*/
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
@@ -63,56 +111,49 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 });
 
+
+/*
+|--------------------------------------------------------------------------
+| Supplier Management
+|--------------------------------------------------------------------------
+|
+| Hanya Admin yang dapat melakukan CRUD supplier.
+|
+*/
+
 Route::middleware(['auth', 'role:admin'])->group(function () {
-    Route::resource('suppliers', SupplierController::class)->except(['show']);
-});
 
-// ==========================================================================
-// DASHBOARD ADMIN
-// ==========================================================================
-// Hanya user dengan role "admin" yang dapat mengakses.
-
-Route::middleware(['auth', 'role:admin'])->group(function () {
-
-    Route::get('/admin/dashboard', function () {
-        return view('dashboard');
-    })->name('admin.dashboard');
+    Route::resource('suppliers', SupplierController::class)
+        ->except(['show']);
 
 });
 
 
-// ==========================================================================
-// DASHBOARD MANAGER
-// ==========================================================================
-// Hanya user dengan role "manager" yang dapat mengakses.
+/*
+|--------------------------------------------------------------------------
+| Product Management
+|--------------------------------------------------------------------------
+|
+| Admin dan Manager dapat melakukan CRUD produk.
+|
+*/
 
-Route::middleware(['auth', 'role:manager'])->group(function () {
+Route::middleware(['auth', 'role:admin,manager'])->group(function () {
 
-    Route::get('/manager/dashboard', function () {
-        return view('dashboard');
-    })->name('manager.dashboard');
-
-});
-
-
-// ==========================================================================
-// DASHBOARD STAFF
-// ==========================================================================
-// Hanya user dengan role "staff" yang dapat mengakses.
-
-Route::middleware(['auth', 'role:staff'])->group(function () {
-
-    Route::get('/staff/dashboard', function () {
-        return view('dashboard');
-    })->name('staff.dashboard');
+    Route::resource('products', ProductController::class)
+        ->except(['show']);
 
 });
 
 
-// ==========================================================================
-// PROFILE USER
-// ==========================================================================
-// Route profile hanya dapat diakses oleh user yang sudah login.
+/*
+|--------------------------------------------------------------------------
+| Profile
+|--------------------------------------------------------------------------
+|
+| Route bawaan Breeze untuk mengelola profil pengguna.
+|
+*/
 
 Route::middleware('auth')->group(function () {
 
@@ -134,8 +175,13 @@ Route::middleware('auth')->group(function () {
 });
 
 
-// ==========================================================================
-// AUTHENTICATION LARAVEL BREEZE
-// ==========================================================================
+/*
+|--------------------------------------------------------------------------
+| Authentication
+|--------------------------------------------------------------------------
+|
+| Route login, register, logout, reset password, dll.
+|
+*/
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
