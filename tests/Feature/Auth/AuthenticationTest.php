@@ -52,4 +52,29 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/');
     }
+
+    public function test_failed_login_shows_indonesian_messages(): void
+    {
+        $user = User::factory()->create();
+
+        $this->from('/login')
+            ->followingRedirects()
+            ->post('/login', ['email' => $user->email, 'password' => 'salah'])
+            ->assertSee('Email atau password salah.');
+
+        $this->from('/login')
+            ->followingRedirects()
+            ->post('/login', ['email' => '', 'password' => ''])
+            ->assertSee('Email wajib diisi.')
+            ->assertSee('Password wajib diisi.');
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', ['email' => $user->email, 'password' => 'salah']);
+        }
+
+        $this->from('/login')
+            ->followingRedirects()
+            ->post('/login', ['email' => $user->email, 'password' => 'salah'])
+            ->assertSee('Terlalu banyak percobaan login.');
+    }
 }
