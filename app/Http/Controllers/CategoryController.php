@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ActivityLogService;
 use App\Services\CategoryService;
+use App\Services\SupplierService;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     protected CategoryService $categoryService;
+    protected SupplierService $supplierService;
 
-    public function __construct(CategoryService $categoryService)
-    {
+    public function __construct(
+        CategoryService $categoryService,
+        SupplierService $supplierService
+    ) {
         $this->categoryService = $categoryService;
+        $this->supplierService = $supplierService;
     }
 
     /**
@@ -29,7 +35,9 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        return view('categories.create');
+        $suppliers = $this->supplierService->getAllSuppliers();
+
+        return view('categories.create', compact('suppliers'));
     }
 
     /**
@@ -37,11 +45,18 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        $this->categoryService->createCategory(
-            $request->only([
-                'name',
-                'description',
-            ])
+        $data = $request->only([
+            'name',
+            'description',
+            'supplier_id',
+        ]);
+
+        $this->categoryService->createCategory($data);
+
+        ActivityLogService::log(
+            'Menambahkan kategori',
+            'Menambahkan kategori baru: ' . ($data['name'] ?? '-'),
+            'Kategori'
         );
 
         return redirect()
@@ -56,7 +71,9 @@ class CategoryController extends Controller
     {
         $category = $this->categoryService->getCategoryById($id);
 
-        return view('categories.edit', compact('category'));
+        $suppliers = $this->supplierService->getAllSuppliers();
+
+        return view('categories.edit', compact('category', 'suppliers'));
     }
 
     /**
@@ -64,12 +81,19 @@ class CategoryController extends Controller
      */
     public function update(Request $request, int $id)
     {
-        $this->categoryService->updateCategory(
-            $id,
-            $request->only([
-                'name',
-                'description',
-            ])
+        $data = $request->only([
+            'name',
+            'description',
+            'supplier_id',
+        ]);
+
+        $this->categoryService->updateCategory($id, $data);
+
+        ActivityLogService::log(
+            'Mengubah kategori',
+            'Mengubah kategori dengan ID: ' . $id .
+            ' menjadi: ' . ($data['name'] ?? '-'),
+            'Kategori'
         );
 
         return redirect()
@@ -83,6 +107,12 @@ class CategoryController extends Controller
     public function destroy(int $id)
     {
         $this->categoryService->deleteCategory($id);
+
+        ActivityLogService::log(
+            'Menghapus kategori',
+            'Menghapus kategori dengan ID: ' . $id,
+            'Kategori'
+        );
 
         return redirect()
             ->route('categories.index')

@@ -1,108 +1,147 @@
-<x-app-layout>
+@extends('layouts.app')
 
-    <div class="max-w-3xl mx-auto space-y-6">
+@section('title', 'Tambah Kategori')
 
-        {{-- Header --}}
-        <div>
-            <h2 class="text-2xl font-bold text-gray-800">
-                Tambah Kategori
-            </h2>
+@section('content')
 
-            <p class="mt-1 text-sm text-gray-500">
-                Tambahkan kategori baru untuk mengelompokkan barang.
-            </p>
-        </div>
+<div class="mx-auto max-w-3xl space-y-6">
 
+    {{-- Header --}}
+    <div>
+        <p class="mb-2 text-sm text-gray-500">
+            Kategori / Tambah
+        </p>
 
-        {{-- Form --}}
-        <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+        <h1 class="text-3xl font-bold text-gray-900">
+            Tambah Kategori
+        </h1>
 
-            <form action="{{ route('categories.store') }}" method="POST">
+        <p class="mt-2 text-sm text-gray-500">
+            Tambahkan kategori baru untuk mengelompokkan barang.
+        </p>
+    </div>
 
-                @csrf
+    {{-- Form --}}
+    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                <div class="p-6 space-y-6">
+        <form action="{{ route('categories.store') }}" method="POST">
 
-                    {{-- Nama Kategori --}}
-                    <div>
+            @csrf
 
-                        <label for="name"
-                               class="block mb-2 text-sm font-medium text-gray-900">
-                            Nama Kategori
-                        </label>
+            <div class="space-y-6 p-6">
 
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value="{{ old('name') }}"
-                            placeholder="Contoh: Elektronik"
-                            class="w-full px-4 py-2.5 text-sm text-gray-900 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                        >
+                {{-- Nama Kategori --}}
+                <div>
+                    <label
+                        for="name"
+                        class="mb-2 block text-sm font-medium text-gray-900"
+                    >
+                        Nama Kategori
+                        <span class="text-red-500">*</span>
+                    </label>
 
-                        @error('name')
-                            <p class="mt-2 text-sm text-red-600">
-                                {{ $message }}
-                            </p>
-                        @enderror
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ old('name') }}"
+                        placeholder="Contoh: Elektronik"
+                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+                    >
 
-                    </div>
-
-
-                    {{-- Deskripsi --}}
-                    <div>
-
-                        <label for="description"
-                               class="block mb-2 text-sm font-medium text-gray-900">
-                            Deskripsi
-                        </label>
-
-                        <textarea
-                            id="description"
-                            name="description"
-                            rows="4"
-                            placeholder="Masukkan deskripsi kategori..."
-                            class="w-full px-4 py-2.5 text-sm text-gray-900 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500"
-                        >{{ old('description') }}</textarea>
-
-                        @error('description')
-                            <p class="mt-2 text-sm text-red-600">
-                                {{ $message }}
-                            </p>
-                        @enderror
-
-                    </div>
-
+                    @error('name')
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
 
+                {{-- Supplier Default --}}
+                <div>
+                    <label
+                        for="supplier_id"
+                        class="mb-2 block text-sm font-medium text-gray-900"
+                    >
+                        Supplier Default
+                    </label>
 
-                {{-- Footer Form --}}
-                <div class="flex items-center justify-end gap-3 px-6 py-4 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                    <select
+                        id="supplier_id"
+                        name="supplier_id"
+                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+                    >
+                        <option value="">Tidak ada</option>
 
-                    {{-- Batal --}}
-                    <a href="{{ route('categories.index') }}"
-                       class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-100">
+                        @foreach ($suppliers as $supplier)
+                            <option
+                                value="{{ $supplier->id }}"
+                                {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}
+                            >
+                                {{ $supplier->name }}
+                            </option>
+                        @endforeach
+                    </select>
 
-                        Batal
+                    <p class="mt-2 text-xs text-gray-500">
+                        Supplier ini otomatis terpilih saat menambah produk dengan kategori ini.
+                    </p>
 
-                    </a>
-
-
-                    {{-- Simpan --}}
-                    <button
-                        type="submit"
-                        class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300">
-
-                        Simpan Kategori
-
-                    </button>
-
+                    @error('supplier_id')
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
 
-            </form>
+                {{-- Deskripsi --}}
+                <div>
+                    <label
+                        for="description"
+                        class="mb-2 block text-sm font-medium text-gray-900"
+                    >
+                        Deskripsi
+                    </label>
 
-        </div>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Masukkan deskripsi kategori..."
+                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+                    >{{ old('description') }}</textarea>
+
+                    @error('description')
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ $message }}
+                        </p>
+                    @enderror
+                </div>
+
+            </div>
+
+            {{-- Tombol --}}
+            <div class="flex items-center justify-end gap-3 border-t border-gray-200 bg-gray-50 px-6 py-4">
+
+                <a
+                    href="{{ route('categories.index') }}"
+                    class="rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                >
+                    Batal
+                </a>
+
+                <button
+                    type="submit"
+                    class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 focus:ring-4 focus:ring-blue-300"
+                >
+                    Simpan Kategori
+                </button>
+
+            </div>
+
+        </form>
 
     </div>
 
-</x-app-layout>
+</div>
+
+@endsection

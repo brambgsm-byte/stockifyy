@@ -1,316 +1,389 @@
-<aside
-    id="logo-sidebar"
-    class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0"
-    aria-label="Sidebar"
->
-    <div class="h-full px-3 py-4 overflow-y-auto bg-white border-r border-gray-200">
+@php
+    use App\Models\Setting;
 
-        {{-- ==========================================================
-            LOGO STOCKIFY
-        =========================================================== --}}
-        <a href="{{ route('dashboard') }}" class="flex items-center ps-2.5 mb-8">
+    $appSetting = Setting::find(1);
 
-            <div class="flex items-center justify-center w-9 h-9 bg-blue-600 rounded-lg">
-                <span class="text-white font-bold text-lg">
-                    S
-                </span>
+    $appName = $appSetting->app_name ?? 'Stockify';
+    $appDescription = $appSetting->app_description ?? 'Sistem Manajemen Stok Barang';
+@endphp
+
+<aside class="sticky top-0 z-30 flex h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white">
+
+    {{-- LOGO / BRAND --}}
+    <div
+        class="flex shrink-0 items-center gap-3 border-b border-slate-200 px-6"
+        style="
+            height: 90px !important;
+            min-height: 90px !important;
+            max-height: 90px !important;
+            box-sizing: border-box !important;
+        "
+    >
+
+        {{-- LOGO APLIKASI --}}
+        @if ($appSetting && $appSetting->app_logo)
+
+            <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white"
+            >
+                <img
+                    src="{{ asset('storage/' . $appSetting->app_logo) }}"
+                    alt="{{ $appName }}"
+                    class="h-full w-full object-contain"
+                >
             </div>
 
-            <span class="self-center text-xl font-semibold whitespace-nowrap ms-3 text-gray-800">
-                Stockify
-            </span>
+        @else
 
-        </a>
+            <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white"
+            >
+                S
+            </div>
 
-
-        {{-- ==========================================================
-            MENU SIDEBAR
-        =========================================================== --}}
-        <ul class="space-y-2 font-medium">
+        @endif
 
 
-            {{-- ======================================================
-                DASHBOARD
-            ======================================================= --}}
-            <li>
+        {{-- NAMA APLIKASI --}}
+        <div class="min-w-0">
 
-                <a
-                    href="{{ route('dashboard') }}"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
-                >
+            <h2 class="truncate text-lg font-bold leading-tight text-slate-900">
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+                @php
+                    $stockifyPosition = stripos($appName, 'ify');
+                @endphp
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M3 12l9-9 9 9M5 10v10h14V10M9 20v-6h6v6"
-                        />
+                @if ($stockifyPosition !== false)
 
-                    </svg>
+                    {{ substr($appName, 0, $stockifyPosition) }}<span style="color: #2563eb;">{{ substr($appName, $stockifyPosition) }}</span>
 
-                    <span class="ms-3">
-                        Dashboard
-                    </span>
+                @else
 
-                </a>
+                    {{ $appName }}
 
-            </li>
+                @endif
+
+            </h2>
+
+            <p class="truncate whitespace-nowrap text-xs text-slate-500">
+                {{ $appDescription }}
+            </p>
+
+        </div>
+
+    </div>
 
 
-            {{-- ======================================================
-                PRODUK
-            ======================================================= --}}
-            <li>
+    {{-- MENU SIDEBAR --}}
+    <nav class="flex-1 overflow-y-auto px-4 py-5">
 
-                <a
-                    href="#"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
-                >
+        <div class="space-y-1">
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+            {{-- DASHBOARD --}}
+            <a
+                href="{{ route(auth()->user()->role . '.dashboard') }}"
+                class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                {{ request()->routeIs('*.dashboard')
+                    ? 'bg-blue-50 text-blue-600'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+            >
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M20 7l-8-4-8 4m16 0v10l-8 4m8-14l-8 4m0 0L4 7m8 4v10"
-                        />
+                <span class="text-lg">
+                    ▣
+                </span>
 
-                    </svg>
+                <span>
+                    Dashboard
+                </span>
 
-                    <span class="ms-3">
-                        Produk
-                    </span>
-
-                </a>
-
-            </li>
+            </a>
 
 
-            {{-- ======================================================
-                KATEGORI
-            ======================================================= --}}
-            <li>
+            {{-- KATEGORI --}}
+            @if(auth()->user()->role === 'admin')
 
                 <a
                     href="{{ route('categories.index') }}"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('categories.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
                 >
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+                    <span class="text-lg">
+                        ▦
+                    </span>
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M7 7h10M7 11h10M7 15h6"
-                        />
-
-                    </svg>
-
-                    <span class="ms-3">
+                    <span>
                         Kategori
                     </span>
 
                 </a>
 
-            </li>
+            @endif
 
 
-            {{-- ======================================================
-                SUPPLIER
-            ======================================================= --}}
-            <li>
+            {{-- PRODUK --}}
+            @if(in_array(auth()->user()->role, ['admin', 'manager']))
 
                 <a
-                    href="#"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
+                    href="{{ route('products.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('products.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
                 >
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+                    <span class="text-lg">
+                        ▱
+                    </span>
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"
-                        />
+                    <span>
+                        Produk
+                    </span>
 
-                    </svg>
+                </a>
 
-                    <span class="ms-3">
+            @endif
+
+
+            {{-- SUPPLIER --}}
+            @if(in_array(auth()->user()->role, ['admin', 'manager']))
+
+                <a
+                    href="{{ route('suppliers.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('suppliers.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+
+                    <span class="text-lg">
+                        ▤
+                    </span>
+
+                    <span>
                         Supplier
                     </span>
 
                 </a>
 
-            </li>
+            @endif
 
 
-            {{-- ======================================================
-                MANAJEMEN STOK
-            ======================================================= --}}
-            <li>
+            {{-- MANAJEMEN STOK --}}
+            @if(in_array(auth()->user()->role, ['admin', 'manager', 'staff']))
 
                 <a
-                    href="#"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
+                    href="{{ route('stock-management.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('stock-management.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
                 >
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+                    <span class="text-lg">
+                        ▥
+                    </span>
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M4 6h16M4 10h16M4 14h16M4 18h16"
-                        />
-
-                    </svg>
-
-                    <span class="ms-3">
+                    <span>
                         Manajemen Stok
                     </span>
 
                 </a>
 
-            </li>
+            @endif
 
 
-            {{-- ======================================================
-                TRANSAKSI
-            ======================================================= --}}
-            <li>
+            {{-- TRANSAKSI STOK --}}
+            @if(in_array(auth()->user()->role, ['admin', 'manager', 'staff']))
 
                 <a
-                    href="#"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
+                    href="{{ route('stock-transactions.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('stock-transactions.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
                 >
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+                    <span class="text-lg">
+                        ⇄
+                    </span>
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M8 7h8m-8 4h8m-8 4h5M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"
-                        />
-
-                    </svg>
-
-                    <span class="ms-3">
-                        Transaksi
+                    <span>
+                        Transaksi Stok
                     </span>
 
                 </a>
 
-            </li>
+            @endif
 
 
-            {{-- ======================================================
-                LAPORAN
-            ======================================================= --}}
-            <li>
+            {{-- STOCK OPNAME --}}
+            @if(in_array(auth()->user()->role, ['admin', 'manager', 'staff']))
 
                 <a
-                    href="#"
-                    class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group"
+                    href="{{ route('stock-opnames.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('stock-opnames.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
                 >
 
-                    <svg
-                        class="w-5 h-5 text-gray-500 group-hover:text-gray-900"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
+                    <span class="text-lg">
+                        ✓
+                    </span>
 
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M9 17v-2a4 4 0 018 0v2M5 21h14M7 10a3 3 0 116 0 3 3 0 01-6 0z"
-                        />
+                    <span>
+                        Stock Opname
+                    </span>
 
-                    </svg>
+                </a>
 
-                    <span class="ms-3">
+            @endif
+
+
+            {{-- LAPORAN --}}
+            @if(in_array(auth()->user()->role, ['admin', 'manager']))
+
+                <a
+                    href="{{ route('reports.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('reports.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+
+                    <span class="text-lg">
+                        ▤
+                    </span>
+
+                    <span>
                         Laporan
                     </span>
 
                 </a>
 
-            </li>
-
-        </ul>
+            @endif
 
 
-        {{-- ==========================================================
-            USER INFORMATION
-        =========================================================== --}}
-        <div class="absolute bottom-0 left-0 justify-center w-full p-4 bg-white border-t border-gray-200">
+            {{-- PENGGUNA --}}
+            @if(auth()->user()->role === 'admin')
 
-            <div class="flex items-center">
+                <a
+                    href="{{ route('users.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('users.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
 
-                {{-- Avatar --}}
-                <div class="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center">
-
-                    <span class="text-gray-600 font-semibold">
-
-                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-
+                    <span class="text-lg">
+                        ♙
                     </span>
 
-                </div>
+                    <span>
+                        Pengguna
+                    </span>
+
+                </a>
+
+            @endif
 
 
-                {{-- Nama dan Role --}}
-                <div class="ms-3">
+            {{-- AKTIVITAS --}}
+            @if(auth()->user()->role === 'admin')
 
-                    <p class="text-sm font-semibold text-gray-900">
+                <a
+                    href="{{ route('activity-logs.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('activity-logs.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
 
-                        {{ auth()->user()->name }}
+                    <span class="text-lg">
+                        ◷
+                    </span>
 
-                    </p>
+                    <span>
+                        Aktivitas
+                    </span>
 
-                    <p class="text-xs text-gray-500 capitalize">
+                </a>
 
-                        {{ auth()->user()->role }}
+            @endif
 
-                    </p>
 
-                </div>
+            {{-- PENGATURAN --}}
+            @if(auth()->user()->role === 'admin')
+
+                <a
+                    href="{{ route('settings.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
+                    {{ request()->routeIs('settings.*')
+                        ? 'bg-blue-50 text-blue-600'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                >
+
+                    <span class="text-lg">
+                        ⚙
+                    </span>
+
+                    <span>
+                        Pengaturan
+                    </span>
+
+                </a>
+
+            @endif
+
+        </div>
+
+    </nav>
+
+
+    {{-- USER PROFILE --}}
+    <div
+        class="shrink-0 border-t border-slate-200 px-5"
+        style="
+            height: 72px !important;
+            min-height: 72px !important;
+            max-height: 72px !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            box-sizing: border-box !important;
+        "
+    >
+
+        <div
+            class="flex w-full items-center gap-3"
+            style="
+                height: 100%;
+                align-items: center;
+            "
+        >
+
+            {{-- AVATAR --}}
+            <div
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-slate-600"
+            >
+                {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
+            </div>
+
+
+            {{-- INFORMASI USER --}}
+            <div class="min-w-0">
+
+                <p class="truncate text-sm font-semibold leading-5 text-slate-900">
+                    {{ auth()->user()->name ?? 'Pengguna' }}
+                </p>
+
+                <p class="text-xs leading-4 text-slate-500">
+                    {{ ucfirst(auth()->user()->role ?? 'User') }}
+                </p>
 
             </div>
 

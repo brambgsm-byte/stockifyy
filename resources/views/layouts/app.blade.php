@@ -1,138 +1,160 @@
+@php
+    use App\Models\Setting;
+
+    $appSetting = Setting::find(1);
+
+    $appName = $appSetting->app_name ?? 'Stockify';
+@endphp
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Stockify') }}</title>
+    <title>{{ $appName }}</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-
-    <!-- Vite -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @stack('styles')
 </head>
 
-<body class="font-sans antialiased bg-gray-50">
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
 
-    {{-- ==========================================================
-        SIDEBAR STOCKIFY
-    =========================================================== --}}
-    @include('layouts.sidebar')
+    <div class="flex min-h-screen">
 
-
-    {{-- ==========================================================
-        AREA UTAMA
-    =========================================================== --}}
-    <div class="sm:ml-64 min-h-screen">
-
-        {{-- ======================================================
-            NAVBAR
-        ======================================================= --}}
-        <nav class="bg-white border-b border-gray-200">
-
-            <div class="px-6 py-4">
-
-                <div class="flex items-center justify-between">
-
-                    {{-- Logo / Judul --}}
-                    <div>
-                        <h1 class="text-xl font-semibold text-gray-800">
-                            Stockify
-                        </h1>
-
-                        <p class="text-sm text-gray-500">
-                            Sistem Manajemen Stok Barang
-                        </p>
-                    </div>
+        {{-- SIDEBAR --}}
+        @include('layouts.sidebar')
 
 
-                    {{-- ==================================================
-                        USER AREA
-                    =================================================== --}}
-                    <div class="flex items-center gap-4">
+        {{-- AREA UTAMA --}}
+        <div class="flex min-w-0 flex-1 flex-col">
 
-                        {{-- Nama dan Role --}}
-                        <div class="text-right">
+            {{-- HEADER --}}
+            <header
+                class="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white px-8"
+                style="
+                    height: 90px;
+                    min-height: 90px;
+                    max-height: 90px;
+                    box-sizing: border-box;
+                "
+            >
 
-                            <p class="text-sm font-semibold text-gray-800">
-                                {{ auth()->user()->name }}
-                            </p>
+                {{-- JUDUL HALAMAN --}}
+                <div class="flex h-full flex-col justify-center">
 
-                            <p class="text-xs text-gray-500 capitalize">
-                                {{ auth()->user()->role }}
-                            </p>
+                    <p class="text-sm leading-5 text-slate-500">
+                        {{ $appDescription ?? ($appSetting->app_description ?? 'Sistem Manajemen Stok Barang') }}
+                    </p>
 
-                        </div>
-
-
-                        {{-- Avatar --}}
-                        <div class="flex items-center justify-center w-10 h-10 bg-blue-100 rounded-full">
-
-                            <span class="font-semibold text-blue-600">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                            </span>
-
-                        </div>
-
-
-                        {{-- ==================================================
-                            LOGOUT
-                        =================================================== --}}
-                        <form method="POST" action="{{ route('logout') }}">
-
-                            @csrf
-
-                            <button
-                                type="submit"
-                                class="px-3 py-2 text-sm font-medium text-red-600 rounded-lg hover:bg-red-50 transition"
-                            >
-                                Logout
-                            </button>
-
-                        </form>
-
-                    </div>
+                    <h1 class="text-2xl font-bold leading-7 text-slate-900">
+                        @yield('header-title', 'Dashboard')
+                    </h1>
 
                 </div>
 
-            </div>
 
-        </nav>
+                {{-- TOMBOL KELUAR --}}
+                <div class="flex items-center gap-4">
 
+                    <form method="POST" action="{{ route('logout') }}">
 
-        {{-- ==========================================================
-            PAGE HEADING
-        =========================================================== --}}
-        @if (isset($header))
+                        @csrf
 
-            <header class="bg-white border-b border-gray-200">
+                        <button
+                            type="submit"
+                            class="inline-flex h-12 items-center justify-center rounded-xl bg-red-500 px-7 text-sm font-semibold text-white transition hover:bg-red-600"
+                        >
+                            Keluar
+                        </button>
 
-                <div class="px-6 py-5">
-
-                    {{ $header }}
+                    </form>
 
                 </div>
 
             </header>
 
-        @endif
+
+            {{-- PESAN BERHASIL --}}
+            @if (session('success'))
+
+                <div class="mx-8 mt-6 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-700">
+                    {{ session('success') }}
+                </div>
+
+            @endif
 
 
-        {{-- ==========================================================
-            PAGE CONTENT
-        =========================================================== --}}
-        <main class="p-6">
+            {{-- VALIDATION ERROR --}}
+            {{-- Dikecualikan dari halaman Import Produk agar tidak tampil dua kali --}}
+            @if ($errors->any() && !request()->routeIs('products.import'))
 
-            {{ $slot }}
+                <div class="mx-8 mt-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
 
-        </main>
+                    <ul class="list-inside list-disc">
+
+                        @foreach ($errors->all() as $error)
+
+                            <li>
+                                {{ $error }}
+                            </li>
+
+                        @endforeach
+
+                    </ul>
+
+                </div>
+
+            @endif
+
+
+            {{-- KONTEN UTAMA --}}
+            <main class="min-w-0 flex-1 px-8 py-8">
+
+                @yield('content')
+
+            </main>
+
+
+            {{-- FOOTER --}}
+            <footer
+                class="border-t border-slate-200 bg-white"
+                style="
+                    height: 72px !important;
+                    min-height: 72px !important;
+                    max-height: 72px !important;
+                    padding: 0 !important;
+                    margin: 0 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    box-sizing: border-box !important;
+                    flex-shrink: 0 !important;
+                "
+            >
+
+                <span
+                    class="text-center text-xs text-slate-500"
+                    style="
+                        display: block;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        line-height: 1.5;
+                    "
+                >
+                    &copy; {{ date('Y') }} {{ $appName }}. Sistem Manajemen Stok.
+                </span>
+
+            </footer>
+
+        </div>
 
     </div>
 
+
+    @stack('scripts')
 
 </body>
 

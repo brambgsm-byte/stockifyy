@@ -3,16 +3,21 @@
 namespace App\Services;
 
 use App\Repositories\CategoryRepository;
+use App\Repositories\ProductRepository;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 class CategoryService
 {
     protected CategoryRepository $categoryRepository;
+    protected ProductRepository $productRepository;
 
-    public function __construct(CategoryRepository $categoryRepository)
-    {
+    public function __construct(
+        CategoryRepository $categoryRepository,
+        ProductRepository $productRepository
+    ) {
         $this->categoryRepository = $categoryRepository;
+        $this->productRepository = $productRepository;
     }
 
     public function getAllCategories()
@@ -41,6 +46,15 @@ class CategoryService
 
     public function deleteCategory(int $id): bool
     {
+        // Cek apakah kategori masih digunakan oleh produk
+        $productCount = $this->productRepository->countByCategory($id);
+
+        if ($productCount > 0) {
+            throw ValidationException::withMessages([
+                'category' => "Kategori tidak dapat dihapus karena masih digunakan oleh {$productCount} produk.",
+            ]);
+        }
+
         return $this->categoryRepository->delete($id);
     }
 
@@ -65,12 +79,17 @@ class CategoryService
                     'nullable',
                     'string',
                 ],
+                'supplier_id' => [
+                    'nullable',
+                    'exists:suppliers,id',
+                ],
             ],
             [
                 'name.required' => 'Nama kategori wajib diisi.',
                 'name.unique' => 'Nama kategori sudah digunakan.',
                 'name.max' => 'Nama kategori maksimal 255 karakter.',
                 'description.string' => 'Deskripsi kategori harus berupa teks.',
+                'supplier_id.exists' => 'Supplier yang dipilih tidak valid.',
             ]
         );
 
