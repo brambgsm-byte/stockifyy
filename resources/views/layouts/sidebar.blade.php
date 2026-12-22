@@ -358,7 +358,9 @@
         "
     >
 
-        <div
+        <a
+            href="{{ route('profile.edit') }}"
+            title="Buka profil"
             class="flex w-full items-center gap-3"
             style="
                 height: 100%;
@@ -387,7 +389,7 @@
 
             </div>
 
-        </div>
+        </a>
 
     </div>
 

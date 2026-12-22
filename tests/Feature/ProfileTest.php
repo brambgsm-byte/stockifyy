@@ -18,7 +18,28 @@ class ProfileTest extends TestCase
             ->actingAs($user)
             ->get('/profile');
 
-        $response->assertOk();
+        $response
+            ->assertOk()
+            ->assertSee('Informasi Profil')
+            ->assertSee('Ubah Password')
+            ->assertSee($user->email);
+    }
+
+    public function test_wrong_current_password_shows_readable_message(): void
+    {
+        $user = User::factory()->create();
+
+        $this
+            ->actingAs($user)
+            ->from('/profile')
+            ->followingRedirects()
+            ->put('/password', [
+                'current_password' => 'password-salah',
+                'password' => 'password-baru',
+                'password_confirmation' => 'password-baru',
+            ])
+            ->assertOk()
+            ->assertSee('Password saat ini tidak sesuai.');
     }
 
     public function test_profile_information_can_be_updated(): void
