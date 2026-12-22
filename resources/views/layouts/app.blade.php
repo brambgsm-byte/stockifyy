@@ -43,13 +43,13 @@
             >
 
                 {{-- JUDUL HALAMAN --}}
-                <div class="flex h-full flex-col justify-center">
+                <div class="flex flex-col justify-center">
 
                     <p class="text-sm leading-5 text-slate-500">
                         {{ $appDescription ?? ($appSetting->app_description ?? 'Sistem Manajemen Stok Barang') }}
                     </p>
 
-                    <h1 class="text-2xl font-bold leading-7 text-slate-900">
+                    <h1 class="text-2xl font-bold text-slate-900">
                         @yield('header-title', 'Dashboard')
                     </h1>
 
@@ -80,7 +80,7 @@
             {{-- PESAN BERHASIL --}}
             @if (session('success'))
 
-                <div class="mx-8 mt-6 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-700">
+                <div class="mt-6 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-700">
                     {{ session('success') }}
                 </div>
 
@@ -91,7 +91,7 @@
             {{-- Dikecualikan dari halaman Import Produk agar tidak tampil dua kali --}}
             @if ($errors->any() && !request()->routeIs('products.import'))
 
-                <div class="mx-8 mt-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+                <div class="mt-6 rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
 
                     <ul class="list-inside list-disc">
 

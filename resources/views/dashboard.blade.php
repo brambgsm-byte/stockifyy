@@ -199,7 +199,7 @@
 
                         @forelse (($pendingStockIn ?? collect()) as $index => $transaction)
 
-                            <tr class="border-b border-slate-100 bg-white hover:bg-slate-50">
+                            <tr class="border-b bg-white hover:bg-slate-50">
 
                                 {{-- No --}}
                                 <td class="px-6 py-5">
@@ -254,7 +254,7 @@
                                             <button
                                                 type="submit"
                                                 style="background-color:#16a34a !important;color:#ffffff !important;border:none !important;"
-                                                class="inline-flex min-w-[90px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                             >
                                                 Terima
                                             </button>
@@ -272,7 +272,7 @@
                                             <button
                                                 type="submit"
                                                 style="background-color:#dc2626 !important;color:#ffffff !important;border:none !important;"
-                                                class="inline-flex min-w-[80px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                             >
                                                 Tolak
                                             </button>
@@ -405,7 +405,7 @@
 
                         @forelse (($pendingStockOut ?? collect()) as $index => $transaction)
 
-                            <tr class="border-b border-slate-100 bg-white hover:bg-slate-50">
+                            <tr class="border-b bg-white hover:bg-slate-50">
 
                                 {{-- No --}}
                                 <td class="px-6 py-5">
@@ -460,7 +460,7 @@
                                             <button
                                                 type="submit"
                                                 style="background-color:#16a34a !important;color:#ffffff !important;border:none !important;"
-                                                class="inline-flex min-w-[90px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                             >
                                                 Keluarkan
                                             </button>
@@ -478,7 +478,7 @@
                                             <button
                                                 type="submit"
                                                 style="background-color:#dc2626 !important;color:#ffffff !important;border:none !important;"
-                                                class="inline-flex min-w-[80px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                             >
                                                 Tolak
                                             </button>
@@ -605,7 +605,7 @@
         <form
             method="GET"
             action="{{ route(auth()->user()->role . '.dashboard') }}"
-            class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-end"
+            class="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row"
         >
 
             <div>
@@ -641,7 +641,7 @@
                 Terapkan
             </button>
 
-            <p class="text-xs text-slate-500 sm:ml-auto">
+            <p class="text-xs text-slate-500">
                 Barang masuk & keluar dihitung pada periode
                 {{ \Carbon\Carbon::parse($startDate)->format('d-m-Y') }}
                 s/d
@@ -1078,7 +1078,7 @@
 
 
         {{-- GRAFIK STOK BARANG & TRANSAKSI --}}
-        <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <div class="grid grid-cols-1 gap-6">
 
         {{-- GRAFIK STOK BARANG --}}
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -1095,7 +1095,7 @@
 
             </div>
 
-            <div class="relative h-80 w-full">
+            <div class="relative w-full">
                 <canvas id="stockLevelChart"></canvas>
             </div>
 
@@ -1116,7 +1116,7 @@
 
             </div>
 
-            <div class="relative h-80 w-full">
+            <div class="relative w-full">
                 <canvas id="stockTransactionChart"></canvas>
             </div>
 
@@ -1126,13 +1126,13 @@
 
 
         {{-- AKTIVITAS DAN TRANSAKSI TERBARU --}}
-        <div class="grid grid-cols-1 gap-6 {{ auth()->user()->role === 'admin' ? 'xl:grid-cols-2' : '' }}">
+        <div class="grid grid-cols-1 gap-6">
 
             {{-- AKTIVITAS TERBARU (hanya Admin) --}}
             @if (auth()->user()->role === 'admin')
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
 
-                <div class="border-b border-slate-200 pb-4">
+                <div class="border-b border-slate-200">
 
                     <h2 class="text-lg font-bold text-slate-900">
                         Aktivitas Terbaru
@@ -1144,7 +1144,7 @@
 
                 </div>
 
-                <div class="divide-y divide-slate-100">
+                <div class="divide-y">
 
                     @forelse (($recentActivities ?? collect()) as $activity)
 
@@ -1201,7 +1201,7 @@
             {{-- TRANSAKSI TERBARU --}}
             <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
 
-                <div class="border-b border-slate-200 pb-4">
+                <div class="border-b border-slate-200">
 
                     <h2 class="text-lg font-bold text-slate-900">
                         Transaksi Terbaru
@@ -1213,7 +1213,7 @@
 
                 </div>
 
-                <div class="divide-y divide-slate-100">
+                <div class="divide-y">
 
                     @forelse (($recentTransactions ?? collect()) as $transaction)
 

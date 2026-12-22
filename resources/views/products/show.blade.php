@@ -30,7 +30,7 @@
                 href="{{ route('products.index') }}"
                 class="inline-flex items-center justify-center gap-2 rounded-xl
                        bg-gray-100 px-5 py-3 text-sm font-semibold text-gray-700
-                       shadow-sm transition hover:bg-gray-200
+                       shadow-sm transition 
                        dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
             >
 
@@ -95,7 +95,7 @@
 
 
     {{-- Informasi Utama Produk --}}
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6">
 
 
         {{-- Gambar Produk --}}
@@ -104,23 +104,23 @@
                    dark:border-gray-700 dark:bg-gray-800"
         >
 
-            <div class="flex min-h-[360px] items-center justify-center">
+            <div class="flex items-center justify-center">
 
                 @if ($product->image)
 
                     <img
                         src="{{ asset('storage/' . $product->image) }}"
                         alt="{{ $product->name }}"
-                        class="max-h-[340px] w-full rounded-2xl object-contain"
+                        class="w-full rounded-2xl object-contain"
                     >
 
                 @else
 
                     <div
                         class="flex h-72 w-full items-center justify-center
-                               rounded-2xl border-2 border-dashed border-gray-300
+                               rounded-2xl border-dashed border-gray-300
                                bg-gray-50 text-sm text-gray-400
-                               dark:border-gray-600 dark:bg-gray-700/50
+                               dark:border-gray-600 
                                dark:text-gray-400"
                     >
                         Tidak ada gambar produk
@@ -136,13 +136,13 @@
         {{-- Identitas Produk --}}
         <div
             class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm
-                   lg:col-span-2
+                   
                    dark:border-gray-700 dark:bg-gray-800"
         >
 
-            <div class="mb-6 border-b border-gray-200 pb-5 dark:border-gray-700">
+            <div class="mb-6 border-b border-gray-200 dark:border-gray-700">
 
-                <p class="text-sm font-medium text-blue-600 dark:text-blue-400">
+                <p class="text-sm font-medium text-blue-600">
                     {{ $product->code }}
                 </p>
 
@@ -168,7 +168,7 @@
                 {{-- Kategori --}}
                 <div>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <p class="text-xs font-semibold uppercase text-gray-500">
                         Kategori
                     </p>
 
@@ -182,7 +182,7 @@
                 {{-- Supplier --}}
                 <div>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <p class="text-xs font-semibold uppercase text-gray-500">
                         Supplier
                     </p>
 
@@ -196,7 +196,7 @@
                 {{-- Harga Beli --}}
                 <div>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <p class="text-xs font-semibold uppercase text-gray-500">
                         Harga Beli
                     </p>
 
@@ -210,7 +210,7 @@
                 {{-- Harga Jual --}}
                 <div>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <p class="text-xs font-semibold uppercase text-gray-500">
                         Harga Jual
                     </p>
 
@@ -224,7 +224,7 @@
                 {{-- Minimum Stok --}}
                 <div>
 
-                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <p class="text-xs font-semibold uppercase text-gray-500">
                         Minimum Stok
                     </p>
 
@@ -265,11 +265,11 @@
 
             {{-- Stok Saat Ini --}}
             <div
-                class="rounded-2xl border border-blue-100 bg-blue-50 p-5
-                       dark:border-blue-900/40 dark:bg-blue-900/20"
+                class="rounded-2xl border bg-blue-50 p-5
+                       dark:bg-blue-900/20"
             >
 
-                <p class="text-sm font-medium text-blue-600 dark:text-blue-400">
+                <p class="text-sm font-medium text-blue-600">
                     Stok Saat Ini
                 </p>
 
@@ -283,7 +283,7 @@
             {{-- Minimum Stok --}}
             <div
                 class="rounded-2xl border border-gray-100 bg-gray-50 p-5
-                       dark:border-gray-700 dark:bg-gray-700/50"
+                       dark:border-gray-700 "
             >
 
                 <p class="text-sm font-medium text-gray-600 dark:text-gray-300">
@@ -301,9 +301,9 @@
             <div
                 class="rounded-2xl border p-5
                 @if ($product->stock <= $product->minimum_stock)
-                    border-red-100 bg-red-50 dark:border-red-900/40 dark:bg-red-900/20
+                    bg-red-50 dark:bg-red-900/20
                 @else
-                    border-green-100 bg-green-50 dark:border-green-900/40 dark:bg-green-900/20
+                    bg-green-50 dark:bg-green-900/20
                 @endif"
             >
 
@@ -312,7 +312,7 @@
                     @if ($product->stock <= $product->minimum_stock)
                         text-red-600 dark:text-red-400
                     @else
-                        text-green-600 dark:text-green-400
+                        text-green-600 
                     @endif"
                 >
                     Status Stok
@@ -331,11 +331,11 @@
 
                 @else
 
-                    <p class="mt-2 text-xl font-bold text-green-700 dark:text-green-400">
+                    <p class="mt-2 text-xl font-bold text-green-700">
                         Stok Aman
                     </p>
 
-                    <p class="mt-1 text-xs text-green-600 dark:text-green-400">
+                    <p class="mt-1 text-xs text-green-600">
                         Jumlah stok masih di atas batas minimum.
                     </p>
 
@@ -364,7 +364,7 @@
             {{-- ID Produk --}}
             <div>
 
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p class="text-xs font-semibold uppercase text-gray-500">
                     ID Produk
                 </p>
 
@@ -378,7 +378,7 @@
             {{-- Dibuat --}}
             <div>
 
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p class="text-xs font-semibold uppercase text-gray-500">
                     Ditambahkan
                 </p>
 
@@ -392,7 +392,7 @@
             {{-- Terakhir Diperbarui --}}
             <div>
 
-                <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <p class="text-xs font-semibold uppercase text-gray-500">
                     Terakhir Diperbarui
                 </p>
 

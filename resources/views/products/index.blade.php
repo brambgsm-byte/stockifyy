@@ -159,7 +159,7 @@
         <div class="overflow-x-auto">
 
             <table
-                class="w-full min-w-[1450px] text-left text-sm
+                class="w-full text-left text-sm
                        text-gray-600 dark:text-gray-300"
             >
 
@@ -351,7 +351,7 @@
                                         href="{{ route('products.show', $product->id) }}"
                                         class="inline-flex items-center justify-center rounded-lg
                                                bg-blue-100 px-3 py-2 text-xs font-semibold
-                                               text-blue-700 transition hover:bg-blue-200
+                                               text-blue-700 transition 
                                                dark:bg-blue-900/30 dark:text-blue-300"
                                     >
 

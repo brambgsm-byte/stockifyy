@@ -5,7 +5,7 @@
 
 @section('content')
 
-<div class="mx-auto max-w-5xl">
+<div class="mx-auto">
 
     {{-- Header --}}
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -142,7 +142,7 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 gap-x-8 gap-y-6 p-6 md:grid-cols-2">
+        <div class="grid grid-cols-1 p-6 md:grid-cols-2">
 
             {{-- Produk --}}
             <div>
@@ -238,9 +238,9 @@
     </div>
 
     {{-- Ringkasan --}}
-    <div class="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-6">
+    <div class="mt-6 rounded-2xl border bg-blue-50 p-6">
 
-        <h3 class="text-base font-bold text-blue-900">
+        <h3 class="text-base font-bold">
             Ringkasan
         </h3>
 

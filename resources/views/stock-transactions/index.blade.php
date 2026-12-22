@@ -211,7 +211,7 @@
                                     {{-- Aksi --}}
                                     <td class="px-6 py-5">
 
-                                        <div class="flex min-w-max items-center justify-center gap-2">
+                                        <div class="flex items-center justify-center gap-2">
 
                                             {{-- ========================================= --}}
                                             {{-- STAFF: KONFIRMASI TRANSAKSI --}}
@@ -233,7 +233,7 @@
                                                     <button
                                                         type="submit"
                                                         style="background-color: #16a34a !important; color: #ffffff !important; border: none !important; opacity: 1 !important;"
-                                                        class="inline-flex min-w-[120px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                        class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                                     >
                                                         <span style="color: #ffffff !important;">
                                                             {{ $transaction->type === 'in' ? 'Terima' : 'Keluarkan' }}
@@ -253,7 +253,7 @@
                                                     <button
                                                         type="submit"
                                                         style="background-color: #dc2626 !important; color: #ffffff !important; border: none !important; opacity: 1 !important;"
-                                                        class="inline-flex min-w-[80px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                        class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                                     >
                                                         <span style="color: #ffffff !important;">
                                                             Tolak
@@ -284,7 +284,7 @@
                                                     <button
                                                         type="submit"
                                                         style="background-color: #dc2626 !important; color: #ffffff !important; border: none !important; opacity: 1 !important;"
-                                                        class="inline-flex min-w-[80px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
+                                                        class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition hover:opacity-90"
                                                     >
                                                         <span style="color: #ffffff !important;">
                                                             Hapus

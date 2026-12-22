@@ -36,10 +36,10 @@
         @csrf
         @method('PUT')
 
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-6">
 
             {{-- INFORMASI APLIKASI --}}
-            <div class="lg:col-span-2">
+            <div class="">
 
                 <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
@@ -131,19 +131,19 @@
 
                         @if ($setting->app_logo)
 
-                            <div class="flex h-32 w-32 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+                            <div class="flex items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
 
                                 <img
                                     src="{{ asset('storage/' . $setting->app_logo) }}"
                                     alt="Logo {{ $setting->app_name }}"
-                                    class="h-full w-full object-contain"
+                                    class="w-full object-contain"
                                 >
 
                             </div>
 
                         @else
 
-                            <div class="flex h-32 w-32 items-center justify-center rounded-2xl bg-blue-600 text-5xl font-bold text-white shadow-sm">
+                            <div class="flex items-center justify-center rounded-2xl bg-blue-600 font-bold text-white shadow-sm">
                                 S
                             </div>
 
@@ -182,12 +182,12 @@
                     {{-- HAPUS LOGO --}}
                     @if ($setting->app_logo)
 
-                        <div class="mt-5 border-t border-slate-100 pt-5">
+                        <div class="mt-5 border-t">
 
                             <button
                                 type="submit"
                                 form="remove-logo-form"
-                                class="inline-flex w-full items-center justify-center rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-100"
+                                class="inline-flex w-full items-center justify-center rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-600 transition"
                                 onclick="return confirm('Apakah Anda yakin ingin menghapus logo aplikasi?')"
                             >
                                 Hapus Logo

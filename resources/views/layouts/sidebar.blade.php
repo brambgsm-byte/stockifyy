@@ -29,7 +29,7 @@
                 <img
                     src="{{ asset('storage/' . $appSetting->app_logo) }}"
                     alt="{{ $appName }}"
-                    class="h-full w-full object-contain"
+                    class="w-full object-contain"
                 >
             </div>
 
@@ -85,7 +85,7 @@
                 class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                 {{ request()->routeIs('*.dashboard')
                     ? 'bg-blue-50 text-blue-600'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                    : 'text-slate-600 hover:bg-slate-50' }}"
             >
 
                 <span class="text-lg">
@@ -107,7 +107,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('categories.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -131,7 +131,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('products.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -155,7 +155,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('suppliers.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -179,7 +179,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('stock-management.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -203,7 +203,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('stock-transactions.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -227,7 +227,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('stock-opnames.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -251,7 +251,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('reports.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -275,7 +275,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('users.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -299,7 +299,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('activity-logs.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">
@@ -323,7 +323,7 @@
                     class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition
                     {{ request()->routeIs('settings.*')
                         ? 'bg-blue-50 text-blue-600'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}"
+                        : 'text-slate-600 hover:bg-slate-50' }}"
                 >
 
                     <span class="text-lg">

@@ -5,10 +5,10 @@
 
 @section('content')
 
-<div class="mx-auto max-w-[1400px]">
+<div class="mx-auto">
 
     {{-- Header --}}
-    <div class="mb-7 flex items-center justify-between">
+    <div class="flex items-center justify-between">
         <div>
             <h2 class="text-2xl font-bold text-slate-900">
                 Stock Opname
@@ -75,7 +75,7 @@
                 </thead>
 
                 {{-- Table Body --}}
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y">
 
                     @forelse ($opnames as $index => $opname)
 
@@ -145,7 +145,7 @@
                             </td>
 
                             {{-- Keterangan --}}
-                            <td class="max-w-[180px] px-5 py-4 text-sm text-slate-600">
+                            <td class="px-5 py-4 text-sm text-slate-600">
                                 <div class="truncate">
                                     {{ $opname->notes ?: '-' }}
                                 </div>
@@ -219,7 +219,7 @@
 
                                 <a
                                     href="{{ route('stock-opnames.create') }}"
-                                    class="mt-3 inline-block text-sm font-semibold text-blue-600 hover:text-blue-700"
+                                    class="mt-3 inline-block text-sm font-semibold text-blue-600"
                                 >
                                     + Tambah Stock Opname
                                 </a>
